@@ -1,5 +1,5 @@
 #include <stdio.h>
-#include <string.h>
+
 
 /* Uniform Rules:
  * Error of any kind: return -1
@@ -116,52 +116,65 @@ int print_board() {
 
 
 int main() {
-  printf("Welcome! \n");
-
-  initialize_board();
-  print_board();
-  int p1_x = -1;
-  int p1_y = -1;
-  int p2_x = -1;
-  int p2_y = -1;
-
-  int state = 0;
-  while (state == 0) {
-    printf("===================================================\n");
-    printf("Enter Player 1 X coordinate\n");
-    scanf("%d",&p1_x);
-    printf("Enter Player 1 Y coordinate\n");
-    scanf("%d",&p1_y);
-    printf("===================================================\n");
-    place_block(p1_x , p1_y , 1);
+  printf("Welcome to tictactoe game! \n");
+  int cont = 1;
+  while (cont == 1) {
+    /* ==============================================================ONE MATCH=========================================*/
+    initialize_board();
     print_board();
-    //printf("CHECKPOINT 1\n");
-    state = check_win();
+    int p1_x = -1;
+    int p1_y = -1;
+    int p2_x = -1;
+    int p2_y = -1;
 
-    if (state != 0) {
+    int state = 0;
+    while (state == 0) {
+      printf("===================================================\n");
+      printf("Enter Player 1 X coordinate\n");
+      scanf("%d",&p1_x);
+      printf("Enter Player 1 Y coordinate\n");
+      scanf("%d",&p1_y);
+      printf("===================================================\n");
+      place_block(p1_x , p1_y , 1);
+      print_board();
+      //printf("CHECKPOINT 1\n");
+      state = check_win();
+
+      if (state != 0) {
+        break;
+      }
+
+      printf("===================================================\n");
+      printf("Enter Player 2 X coordinate\n");
+      scanf("%d",&p2_x);
+      printf("Enter Player 2 Y coordinate\n");
+      scanf("%d",&p2_y);
+      printf("===================================================\n");
+      place_block(p2_x , p2_y , 2);
+      print_board();
+      //printf("CHECKPOINT 2\n");
+      state = check_win();
+    }
+    printf("===================== RESULT ======================\n");
+    if (state == 1) {
+      printf("Player 1 won\n");
+    } else if (state == 2) {
+      printf("Player 2 won\n");
+    } else if (state == 3) {
+      printf("Draw\n");
+    }
+    printf("===================== RESULT ======================\n");
+    /* ==============================================================ONE MATCH=========================================*/
+    printf("Continue? (1 for yes, 2 for no)\n");
+    scanf("%d",&cont_result);
+    int cont_result = -1;
+    if (cont_result == 1) {
+      cont == 1;
+    } else if (cont_result == 2) {
+      cont = 2;
       break;
     }
-
-    printf("===================================================\n");
-    printf("Enter Player 2 X coordinate\n");
-    scanf("%d",&p2_x);
-    printf("Enter Player 2 Y coordinate\n");
-    scanf("%d",&p2_y);
-    printf("===================================================\n");
-    place_block(p2_x , p2_y , 2);
-    print_board();
-    //printf("CHECKPOINT 2\n");
-    state = check_win();
   }
-  printf("===================== RESULT ======================\n");
-  if (state == 1) {
-    printf("Player 1 won\n");
-  } else if (state == 2) {
-    printf("Player 2 won\n");
-  } else if (state == 3) {
-    printf("Draw\n");
-  }
-  printf("===================== RESULT ======================\n");
 
   return 0;
 
